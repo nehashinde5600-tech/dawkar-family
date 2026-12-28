@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>डावकर घराणे | कुल वंशावळ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="ganesh">॥ श्री गणेशाय नमः ॥</div><h1>डावकर घराणे</h1>
+  <p>मौजे सातवे, ता. __________, जि. बीड</p>
+  <p>कुलदैवत: श्री खंडोबा (जेजुरी) <span> | </span> गोत्र: उपलब्ध नाही</p>
+  <h2>कुल वंशावळ आलेख</h2>
+</header>
+<main>
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="नाव शोधा...">
+    <button id="expandAll">सर्व उघडा</button><button id="collapseAll">सर्व बंद</button>
+    <button id="print">प्रिंट / PDF</button><button id="loginOpen">Admin Login</button>
+  </section>
+  <p id="status" class="status">वंशावळ लोड होत आहे...</p>
+  <section id="tree" class="tree" aria-live="polite"></section>
+  <section id="admin" class="admin hidden">
+    <div class="admin-head"><h2>Admin Dashboard</h2><button id="logout">Logout</button></div>
+    <div class="admin-grid">
+      <form id="memberForm">
+        <h3 id="formTitle">नवीन सदस्य जोडा</h3>
+        <label>पूर्ण नाव (मराठी)<input id="memberName" required maxlength="100"></label>
+        <label>वडील / पालक<select id="parentId"></select></label>
+        <div class="actions"><button type="submit">Save Member</button><button type="button" id="clearForm" class="secondary">Clear</button></div>
+      </form>
+      <div>
+        <h3>सदस्य व्यवस्थापन</h3>
+        <input id="adminSearch" placeholder="सदस्य शोधा...">
+        <div id="memberList" class="member-list"></div>
+      </div>
+      <div class="backup">
+        <h3>Backup आणि Restore</h3>
+        <button id="exportJson">Export JSON</button>
+        <label class="file-label">Import JSON<input type="file" id="importJson" accept="application/json"></label>
+        <p class="hint">Import केल्यास सध्याचा डेटासेट पूर्णपणे बदलला जाईल. आधी backup घ्या.</p>
+        <h3>पासवर्ड</h3>
+        <p class="hint">Firebase Console मधून Authentication → Users मध्ये admin account निवडून password reset करा.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="loginDialog"><form id="loginForm" method="dialog"><h2>Admin Login</h2><label>Email<input id="email" type="email" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><p id="loginError" class="error"></p><div class="actions"><button type="submit">Login</button><button type="button" id="closeLogin" class="secondary">Cancel</button></div></form></dialog>
+<footer>डावकर घराणे · वंशावळ नोंद व जतन</footer>
+<script type="module" src="app.js"></script>
+</body></html>
